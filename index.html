@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gerador de Links TS / HLS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "app": "./main.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import "app";
+  </script>
+</head>
+<body>
+  <div class="app">
+    <div class="inputs">
+      <label>
+        Servidor
+        <input id="servidor" type="text" placeholder="ex: http://meuserver.com" />
+      </label>
+      <label>
+        Usuário
+        <input id="usuario" type="text" placeholder="usuário" />
+      </label>
+      <label>
+        Senha
+        <input id="senha" type="password" placeholder="senha" />
+      </label>
+    </div>
+
+    <div class="outputs">
+      <div class="output-block">
+        <div class="output-label">TS</div>
+        <div class="output-row">
+          <input id="ts-link" class="output-input" readonly />
+          <button class="copy-btn" data-target="ts-link">Copiar</button>
+        </div>
+      </div>
+
+      <div class="output-block">
+        <div class="output-label">HLS</div>
+        <div class="output-row">
+          <input id="hls-link" class="output-input" readonly />
+          <button class="copy-btn" data-target="hls-link">Copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+</body>
+</html>
